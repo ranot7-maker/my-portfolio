@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="가상 사업 예산을 살펴보고 지출 기록에서 e나라 증빙 점검까지 체험하세요.">
+  <title>은행 · 업무 개선 포트폴리오</title>
+  <link rel="stylesheet" href="../styles.css">
+  <script defer src="demo.js"></script>
+</head>
+<body>
+  <header class="site-header shell">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true"></span> 업무 개선 포트폴리오</a>
+    <a class="nav-link" href="../index.html#projects">프로젝트 목록</a>
+  </header>
+  <main class="shell">
+    <section class="case-intro" aria-labelledby="case-title">
+      <p class="section-label">은행</p>
+      <h1 id="case-title">센터 예산을 한눈에,<br><em>지출 기록은 증빙까지.</em></h1>
+      <p>센터는 학교 포털과 e나라에 같은 지출 값을 각각 입력해야 했습니다. 지출 권한이 없어 남은 예산을 바로 파악하기 어려웠고, 지출 후에는 이체확인증을 포함한 PDF로 증빙을 교체해야 했습니다.</p>
+      <a class="button primary" href="#dashboard">샘플 사업 예산 살펴보기</a>
+    </section>
+
+    <section class="dashboard" id="dashboard" aria-labelledby="dashboard-title">
+      <div class="board-heading">
+        <div><h2 id="dashboard-title">센터 예산 현황</h2><p>사업을 선택하면 해당 사업의 지출 내역이 열립니다.</p></div>
+        <span class="sample-label">가상 데이터 데모</span>
+      </div>
+      <dl class="summary">
+        <div><dt>총예산</dt><dd id="total-budget"></dd></div>
+        <div><dt>누적 지출</dt><dd id="total-spent"></dd></div>
+        <div class="balance"><dt>전체 잔액</dt><dd id="total-balance"></dd></div>
+      </dl>
+      <div id="project-list" class="project-list" aria-label="사업 선택"></div>
+      <section id="expense-panel" class="expense-panel" aria-labelledby="expense-title">
+        <h3 id="expense-title"></h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">지출일</th><th scope="col">지출 항목</th><th scope="col">금액</th></tr></thead>
+            <tbody id="expenses"></tbody>
+          </table>
+        </div>
+      </section>
+      <noscript><p>예산과 증빙 데모를 이용하려면 브라우저에서 JavaScript를 활성화하세요.</p></noscript>
+    </section>
+
+    <section class="evidence" id="evidence" hidden aria-labelledby="evidence-title">
+      <div class="section-heading">
+        <div><p class="section-label">지출에서 증빙까지</p><h2 id="evidence-title" tabindex="-1"></h2></div>
+        <span id="evidence-amount"></span>
+      </div>
+      <div class="evidence-grid">
+        <article class="evidence-step">
+          <h3>은행에서 파일명 생성</h3>
+          <p>지출 기록의 날짜·항목·금액으로 데모용 파일명을 만듭니다.</p>
+          <code id="generated-name"></code>
+        </article>
+        <article class="evidence-step">
+          <h3>같은 이름으로 증빙 준비</h3>
+          <p>이체확인증이 들어갈 증빙의 샘플 PDF입니다.</p>
+          <a class="file-link" id="receipt-link">샘플 PDF 내려받기</a>
+          <code id="receipt-name"></code>
+        </article>
+        <article class="evidence-step">
+          <h3>e나라 증빙 교체 전 점검</h3>
+          <p>엑셀의 집행용도와 PDF 파일명을 대조합니다.</p>
+          <dl class="check-values">
+            <div><dt>집행용도</dt><dd id="purpose"></dd></div>
+            <div><dt>증빙 PDF</dt><dd id="check-file"></dd></div>
+          </dl>
+          <label class="switch"><input type="checkbox" id="missing-file"> PDF가 없는 경우 보기</label>
+          <button class="button primary" id="check-evidence" type="button">교체 전 자료 점검</button>
+          <p id="check-result" class="check-result" role="status"></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="case-notes" aria-labelledby="notes-title">
+      <h2 id="notes-title">실제 업무와 설계 판단</h2>
+      <div class="notes-grid">
+        <article>
+          <h3>센터의 확인 기준을 한곳으로</h3>
+          <p>사업을 하나씩 열어 보던 흐름을 대시보드로 모았습니다. 지출 뒤에는 은행에서 정한 파일명을 이체확인증이 포함된 PDF에도 적용해, e나라 증빙을 교체할 때 해당 파일을 찾는 기준으로 썼습니다.</p>
+        </article>
+        <article>
+          <h3>학교 포털 반복 입력은 로컬 Python으로</h3>
+          <p>절차가 정해진 반복 입력은 직접 작성한 Python 스크립트로 자동화했습니다. 업무 자료를 외부 AI 서비스에 올리지 않고, 필요한 처리를 로컬에서 실행하기 위해 선택한 방식입니다.</p>
+        </article>
+        <article>
+          <h3>Codex로 잔액 조회 · 후속 구상</h3>
+          <p>조회용 SQL과 <code>SKILL.md</code>로 대시보드의 잔액 기준을 정리하고, “이 사업에 얼마 남았어?”라는 질문에 같은 기준으로 답하도록 구상했습니다.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="shell site-footer"><a href="../index.html">포트폴리오 홈</a><span>데모는 가상 자료로 구성했습니다.</span></footer>
+</body>
+</html>

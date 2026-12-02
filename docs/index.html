@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="센터 업무에서 발견한 문제를 예산 대시보드와 자동화로 해결한 포트폴리오입니다.">
+  <title>업무 개선 포트폴리오</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header shell">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span> 업무 개선 포트폴리오</a>
+    <a class="nav-link" href="#projects">프로젝트</a>
+  </header>
+  <main class="shell">
+    <section class="home-intro" aria-labelledby="home-title">
+      <h1 id="home-title">반복되는 업무를<br><em>다시 설계합니다.</em></h1>
+      <p>일하면서 발견한 문제를 데이터와 자동화로 풀어낸 과정을 소개합니다.</p>
+    </section>
+
+    <section class="projects" id="projects" aria-labelledby="project-title">
+      <h2 id="project-title" class="section-label">프로젝트</h2>
+      <article class="project-card">
+        <div class="project-copy">
+          <h3>은행</h3>
+          <p class="project-line">여러 사업의 예산을 한눈에,<br>지출 기록은 증빙까지.</p>
+          <p>지출 권한이 없는 센터에서 사업별 잔액을 확인하고, 자동 생성한 파일명으로 e나라 증빙을 점검하는 흐름을 만들었습니다.</p>
+          <div class="actions">
+            <a class="button primary" href="bank/index.html#dashboard">데모 체험</a>
+            <a class="button secondary" href="bank/index.html">사례 보기</a>
+          </div>
+        </div>
+        <div class="project-preview" aria-label="가상 데이터를 사용한 은행 대시보드 예시">
+          <div class="mini-board">
+            <div class="mini-header"><strong>센터 예산 현황</strong><span>샘플 데이터</span></div>
+            <p class="mini-label">전체 사업 잔액</p>
+            <p class="mini-amount">16,400,000<span>원</span></p>
+            <ul class="mini-list">
+              <li><span>디지털 교육 사업</span><div class="meter"><span style="--fill: 40%"></span></div><strong>7,200,000원</strong></li>
+              <li><span>지역 협력 사업</span><div class="meter"><span style="--fill: 35%"></span></div><strong>5,200,000원</strong></li>
+              <li><span>청년 역량 강화 사업</span><div class="meter"><span style="--fill: 50%"></span></div><strong>4,000,000원</strong></li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+  <footer class="shell site-footer">업무 개선 포트폴리오</footer>
+</body>
+</html>
