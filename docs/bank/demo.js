@@ -132,7 +132,14 @@ for (const project of projects) {
   projectButtons.push(button);
   get("project-list").append(button);
 }
-showProject(projects[0], projectButtons[0]);
+function openEvidenceFromLink() {
+  if (window.location.hash !== "#evidence") return;
+  showProject(projects[0], projectButtons[0]);
+  get("expenses").querySelector("button").click();
+}
 
+showProject(projects[0], projectButtons[0]);
 get("missing-file").addEventListener("change", updateCheckScenario);
 get("check-evidence").addEventListener("click", checkEvidence);
+window.addEventListener("hashchange", openEvidenceFromLink);
+openEvidenceFromLink();

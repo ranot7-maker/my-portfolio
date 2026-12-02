@@ -6,31 +6,29 @@
   <meta name="description" content="센터 업무에서 발견한 문제를 예산 대시보드와 자동화로 해결한 포트폴리오입니다.">
   <title>업무 개선 포트폴리오</title>
   <link rel="stylesheet" href="styles.css">
+  <script defer src="site.js"></script>
 </head>
 <body>
   <header class="site-header shell">
     <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span> 업무 개선 포트폴리오</a>
-    <a class="nav-link" href="#projects">프로젝트</a>
+    <div class="site-help">
+      <button class="help-button" type="button" aria-expanded="false" aria-controls="site-help-text">이 사이트 이용 방법</button>
+      <p class="help-text" id="site-help-text" hidden>자기소개 옆 버튼을 누르면 예산 확인과 증빙 점검을 가상 자료로 직접 체험할 수 있어요.</p>
+    </div>
   </header>
   <main class="shell">
     <section class="home-intro" aria-labelledby="home-title">
-      <h1 id="home-title">반복되는 업무를<br><em>다시 설계합니다.</em></h1>
-      <p>일하면서 발견한 문제를 데이터와 자동화로 풀어낸 과정을 소개합니다.</p>
-    </section>
-
-    <section class="projects" id="projects" aria-labelledby="project-title">
-      <h2 id="project-title" class="section-label">프로젝트</h2>
-      <article class="project-card">
-        <div class="project-copy">
-          <h3>은행</h3>
-          <p class="project-line">여러 사업의 예산을 한눈에,<br>지출 기록은 증빙까지.</p>
-          <p>지출 권한이 없는 센터에서 사업별 잔액을 확인하고, 자동 생성한 파일명으로 e나라 증빙을 점검하는 흐름을 만들었습니다.</p>
-          <div class="actions">
-            <a class="button primary" href="bank/index.html#dashboard">데모 체험</a>
-            <a class="button secondary" href="bank/index.html">사례 보기</a>
-          </div>
+      <div class="intro-copy">
+        <p class="section-label">자기소개</p>
+        <h1 id="home-title">센터의 예산과 지출 업무를 더 쉽게 처리할 수 있도록 <em>도구를 만들었습니다.</em></h1>
+        <p>지출 권한이 없는 센터에서 여러 사업의 잔액을 한 화면에 모았습니다. 학교 포털의 반복 입력은 로컬 Python으로 자동화했고, 지출을 기록할 때 만든 파일명은 e나라 증빙 점검에도 사용했습니다.</p>
+      </div>
+      <aside class="featured-project" aria-labelledby="featured-title">
+        <div class="featured-heading">
+          <p class="section-label">대표 프로젝트</p>
+          <h2 id="featured-title">은행</h2>
         </div>
-        <div class="project-preview" aria-label="가상 데이터를 사용한 은행 대시보드 예시">
+        <div class="project-preview">
           <div class="mini-board">
             <div class="mini-header"><strong>센터 예산 현황</strong><span>샘플 데이터</span></div>
             <p class="mini-label">전체 사업 잔액</p>
@@ -42,7 +40,12 @@
             </ul>
           </div>
         </div>
-      </article>
+        <div class="actions">
+          <a class="button primary" href="bank/index.html#dashboard">예산 대시보드 체험</a>
+          <a class="button secondary" href="bank/index.html#evidence">증빙 점검 체험</a>
+        </div>
+        <a class="case-link" href="bank/index.html">은행 사례 읽기</a>
+      </aside>
     </section>
   </main>
   <footer class="shell site-footer">업무 개선 포트폴리오</footer>
