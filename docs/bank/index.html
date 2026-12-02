@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="가상 사업 예산을 살펴보고 지출 기록에서 e나라 증빙 점검까지 체험하세요.">
-  <title>은행 · 업무 개선 포트폴리오</title>
+  <meta name="description" content="센터 예산 확인부터 지출 등록과 최종 보관까지 은행의 업무 흐름을 한 장에서 살펴봅니다.">
+  <title>은행 사용설명서 · 업무 개선 포트폴리오</title>
   <link rel="stylesheet" href="../styles.css">
   <script defer src="../site.js"></script>
   <script defer src="demo.js"></script>
@@ -14,15 +14,124 @@
     <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true"></span> 업무 개선 포트폴리오</a>
     <div class="site-help">
       <button class="help-button" type="button" aria-expanded="false" aria-controls="site-help-text">이 사이트 이용 방법</button>
-      <p class="help-text" id="site-help-text" hidden>사업을 선택하고 지출 항목을 누르면 파일명, 샘플 PDF, 증빙 점검 결과를 확인할 수 있어요.</p>
+      <p class="help-text" id="site-help-text" hidden>예산 화면과 금고 01~05를 순서대로 읽어보세요. 설명서 아래에서 가상 자료로 체험할 수 있어요.</p>
     </div>
   </header>
   <main class="shell">
-    <section class="case-intro" aria-labelledby="case-title">
-      <p class="section-label">은행</p>
-      <h1 id="case-title">센터 예산을 한눈에,<br><em>지출 기록은 증빙까지.</em></h1>
-      <p>센터는 학교 포털과 e나라에 같은 지출 값을 각각 입력해야 했습니다. 지출 권한이 없어 남은 예산을 바로 파악하기 어려웠고, 지출 후에는 이체확인증을 포함한 PDF로 증빙을 교체해야 했습니다.</p>
-      <a class="button primary" href="#dashboard">샘플 사업 예산 살펴보기</a>
+    <section class="guide-intro" aria-labelledby="case-title">
+      <h1 id="case-title">은행 <em>사용설명서</em></h1>
+      <p>센터는 학교 포털과 e나라에 같은 지출 값을 각각 입력해야 했지만, 지출 권한이 없어 여러 사업의 잔액을 파악하기 어려웠습니다. 은행에서 예산을 확인하고, 지출 한 건이 금고를 거쳐 보관되기까지 따라가 보세요.</p>
+      <nav class="guide-nav" aria-label="사용설명서 단계">
+        <a href="#guide-balance">예산 확인</a>
+        <a href="#guide-01">01 지출등록</a>
+        <a href="#guide-02">02 포털등록</a>
+        <a href="#guide-03">03 스캔여부</a>
+        <a href="#guide-04">04 시스템등록</a>
+        <a href="#guide-05">05 최종등록</a>
+      </nav>
+    </section>
+
+    <section class="guide-balance" id="guide-balance" aria-labelledby="balance-guide-title">
+      <div>
+        <h2 id="balance-guide-title">먼저, 예산이 얼마나 남았는지 확인</h2>
+        <p>사업별 배정 예산, 사용 금액, 최종 실잔액을 한 화면에서 봅니다. 예시에서는 디지털 교육 사업의 잔액을 확인한 뒤 워크숍 교재 구입 건을 처리합니다.</p>
+        <p class="guide-caption">원본 화면의 항목을 가상 데이터로 재구성했습니다.</p>
+      </div>
+      <div class="guide-screen">
+        <div class="screen-bar"><strong>전체 잔액 조회</strong><span>가상 자료</span></div>
+        <div class="screen-balance">
+          <div><span>배정 예산</span><strong>28,000,000원</strong></div>
+          <div><span>사용 금액</span><strong>11,600,000원</strong></div>
+          <div class="screen-highlight"><span>최종 실잔액</span><strong>16,400,000원</strong></div>
+        </div>
+        <div class="screen-line"><span>디지털 교육 사업</span><strong>7,200,000원</strong></div>
+        <div class="screen-line"><span>지역 협력 사업</span><strong>5,200,000원</strong></div>
+        <div class="screen-line"><span>청년 역량 강화 사업</span><strong>4,000,000원</strong></div>
+      </div>
+    </section>
+
+    <section class="guide-workflow" aria-labelledby="guide-workflow-title">
+      <h2 id="guide-workflow-title">금고에서 지출 한 건 처리하기</h2>
+      <ol class="guide-steps" role="list">
+        <li class="guide-step" id="guide-01">
+          <div class="step-copy">
+            <span class="step-index">01</span><h3>지출등록</h3>
+            <p>예산 항목을 선택해 잔액을 확인하고, 지출 일자와 산출 내역, 금액을 등록합니다.</p>
+          </div>
+          <div class="guide-screen">
+            <div class="screen-bar"><strong>지출 등록</strong><span>디지털 교육 사업</span></div>
+            <dl class="screen-fields">
+              <div><dt>예산 항목</dt><dd>교재비</dd></div>
+              <div><dt>지출 일자</dt><dd>2026-10-15</dd></div>
+              <div><dt>산출 내역</dt><dd>워크숍 교재 구입</dd></div>
+              <div><dt>지출 금액</dt><dd>240,000원</dd></div>
+            </dl>
+          </div>
+        </li>
+        <li class="guide-step" id="guide-02">
+          <div class="step-copy">
+            <span class="step-index">02</span><h3>포털등록</h3>
+            <p>지출 내역을 불러와 학교 포털의 예산 구분을 확인하고, 결제방법과 등록차수를 기록합니다. 포털의 반복 입력에는 로컬 Python 스크립트를 사용했습니다.</p>
+          </div>
+          <div class="guide-screen">
+            <div class="screen-bar"><strong>학교 포털 등록</strong><span>워크숍 교재 구입</span></div>
+            <dl class="screen-fields">
+              <div><dt>학교포털 예산 구분</dt><dd>교육 운영비</dd></div>
+              <div><dt>지출 금액</dt><dd>240,000원</dd></div>
+              <div><dt>결제방법</dt><dd>계좌이체</dd></div>
+              <div><dt>등록차수</dt><dd>01</dd></div>
+            </dl>
+          </div>
+        </li>
+        <li class="guide-step" id="guide-03">
+          <div class="step-copy">
+            <span class="step-index">03</span><h3>스캔여부</h3>
+            <p>증빙 준비 상태를 표시합니다. 스캔이나 직인 등 필요한 작업을 확인하고 자료가 준비되면 완료로 바꿉니다.</p>
+          </div>
+          <div class="guide-screen">
+            <div class="screen-bar"><strong>스캔 및 증빙</strong><span>워크숍 교재 구입</span></div>
+            <div class="screen-statuses" aria-label="증빙 상태 예시">
+              <span>대기</span><span>스캔</span><span>직인</span><span>전달</span><span class="screen-highlight">완료</span>
+            </div>
+          </div>
+        </li>
+        <li class="guide-step" id="guide-04">
+          <div class="step-copy">
+            <span class="step-index">04</span><h3>시스템등록</h3>
+            <p>e나라 등록에 필요한 지출 정보를 확인합니다. 이 화면에서 생성한 이름을 이체확인증이 포함된 PDF에도 사용해, 교체 전 집행용도와 파일명을 대조합니다.</p>
+          </div>
+          <div class="guide-screen">
+            <div class="screen-bar"><strong>파일명 생성과 증빙 점검</strong><span>e나라</span></div>
+            <dl class="screen-files">
+              <div><dt>생성한 이름 · 집행용도</dt><dd><code>디지털 교육 사업_01-교재비_240,000원_워크숍 교재 구입</code></dd></div>
+              <div><dt>이체확인증을 포함한 증빙</dt><dd><code>디지털 교육 사업_01-교재비_240,000원_워크숍 교재 구입.pdf</code></dd></div>
+            </dl>
+            <span class="screen-highlight screen-chip">점검 결과 · 일치</span>
+          </div>
+        </li>
+        <li class="guide-step" id="guide-05">
+          <div class="step-copy">
+            <span class="step-index">05</span><h3>최종등록</h3>
+            <p>등록완료와 보완이 필요한 건을 확인합니다. 처리가 끝난 지출은 최종 보관일을 지정해 보관합니다.</p>
+          </div>
+          <div class="guide-screen">
+            <div class="screen-bar"><strong>최종 보관</strong><span>워크숍 교재 구입</span></div>
+            <dl class="screen-fields">
+              <div><dt>보관 상태</dt><dd><span class="screen-highlight screen-chip">최종완료</span></dd></div>
+              <div><dt>최종 보관일</dt><dd>2026-10-19</dd></div>
+            </dl>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="demo-intro" aria-labelledby="demo-intro-title">
+      <h2 id="demo-intro-title">가상 자료로 직접 체험</h2>
+      <p>사업을 골라 지출을 살펴보거나, 샘플 지출을 열어 증빙 점검부터 해볼 수 있습니다.</p>
+      <div class="actions">
+        <a class="button primary" href="#dashboard">예산 대시보드 체험</a>
+        <a class="button secondary" href="#evidence">증빙 점검 체험</a>
+      </div>
     </section>
 
     <section class="dashboard" id="dashboard" aria-labelledby="dashboard-title">
@@ -56,7 +165,7 @@
       <div class="evidence-grid">
         <article class="evidence-step">
           <h3>은행에서 파일명 생성</h3>
-          <p>지출 기록의 날짜·항목·금액으로 데모용 파일명을 만듭니다.</p>
+          <p>사업명, 등록차수, 예산 항목, 금액, 산출 내역으로 파일명을 만듭니다.</p>
           <code id="generated-name"></code>
         </article>
         <article class="evidence-step">

@@ -5,25 +5,25 @@ const projects = [
     "name": "디지털 교육 사업",
     "budget": 12000000,
     "expenses": [
-      {"id": "workshop", "date": "2026-10-15", "name": "워크숍 교재 구입", "amount": 240000},
-      {"id": "instructor", "date": "2026-10-08", "name": "실습 강사비", "amount": 1760000},
-      {"id": "equipment", "date": "2026-10-02", "name": "교육 장비 대여", "amount": 2800000}
+      {"id": "workshop", "date": "2026-10-15", "name": "워크숍 교재 구입", "amount": 240000, "item": "교재비", "degree": 1},
+      {"id": "instructor", "date": "2026-10-08", "name": "실습 강사비", "amount": 1760000, "item": "강사비", "degree": 1},
+      {"id": "equipment", "date": "2026-10-02", "name": "교육 장비 대여", "amount": 2800000, "item": "장비 대여비", "degree": 1}
     ]
   },
   {
     "name": "지역 협력 사업",
     "budget": 8000000,
     "expenses": [
-      {"id": "venue", "date": "2026-10-13", "name": "교류 행사 장소 대관", "amount": 1200000},
-      {"id": "materials", "date": "2026-10-05", "name": "행사 운영비", "amount": 1600000}
+      {"id": "venue", "date": "2026-10-13", "name": "교류 행사 장소 대관", "amount": 1200000, "item": "대관료", "degree": 1},
+      {"id": "materials", "date": "2026-10-05", "name": "행사 운영비", "amount": 1600000, "item": "행사 운영비", "degree": 1}
     ]
   },
   {
     "name": "청년 역량 강화 사업",
     "budget": 8000000,
     "expenses": [
-      {"id": "mentoring", "date": "2026-10-16", "name": "멘토링 운영비", "amount": 1400000},
-      {"id": "training", "date": "2026-10-09", "name": "직무 프로그램 운영비", "amount": 2600000}
+      {"id": "mentoring", "date": "2026-10-16", "name": "멘토링 운영비", "amount": 1400000, "item": "멘토링비", "degree": 1},
+      {"id": "training", "date": "2026-10-09", "name": "직무 프로그램 운영비", "amount": 2600000, "item": "교육 운영비", "degree": 1}
     ]
   }
 ];
@@ -51,7 +51,7 @@ function showProject(project, selectedButton) {
     button.textContent = expense.name;
     button.setAttribute("aria-controls", "evidence");
     button.setAttribute("aria-expanded", "false");
-    button.addEventListener("click", () => showExpense(expense, button));
+    button.addEventListener("click", () => showExpense(project, expense, button));
     row.insertCell().append(button);
     row.insertCell().textContent = won(expense.amount);
     return row;
@@ -59,12 +59,13 @@ function showProject(project, selectedButton) {
   get("expenses").replaceChildren(...rows);
 }
 
-function showExpense(expense, button) {
+function showExpense(project, expense, button) {
   activeExpenseButton?.setAttribute("aria-expanded", "false");
   activeExpenseButton = button;
   button.setAttribute("aria-expanded", "true");
 
-  const generatedStem = [expense.date, expense.name.replaceAll(" ", "-"), expense.amount].join("_");
+  const degree = String(expense.degree).padStart(2, "0");
+  const generatedStem = [project.name, degree + "-" + expense.item, won(expense.amount), expense.name].join("_");
   const fileName = generatedStem + ".pdf";
   currentEvidence = {
     purpose: generatedStem,
